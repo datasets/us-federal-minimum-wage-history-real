@@ -205,16 +205,63 @@
   "views": [
     {
       "name": "real-history",
-      "title": "Federal minimum-wage purchasing power, October 2026 dollars per hour",
-      "resources": [
-        "monthly-real-wage"
-      ],
-      "specType": "simple",
+      "title": "Federal minimum-wage purchasing power, 1938\u20132026",
+      "description": "Monthly month-end floor in October 2026 dollars per hour. Before 1978: jobs first covered by the 1938 Act. October 2025 CPI is missing: the chart leaves a gap.",
+      "resourceName": "monthly-real-wage",
+      "specType": "plot",
       "spec": {
-        "type": "line",
-        "group": "month",
-        "series": [
-          "real_hourly_usd_oct2026"
+        "dateFields": [
+          "month"
+        ],
+        "height": 380,
+        "marginLeft": 56,
+        "x": {
+          "label": null
+        },
+        "y": {
+          "label": "October 2026 dollars per hour",
+          "tickFormat": "$.0f",
+          "domain": [
+            0,
+            18
+          ],
+          "grid": true
+        },
+        "marks": [
+          {
+            "type": "line",
+            "x": "month",
+            "y": "real_hourly_usd_oct2026",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "month",
+                "lte": "2025-09-01"
+              },
+              {
+                "field": "real_hourly_usd_oct2026",
+                "notNull": true
+              }
+            ]
+          },
+          {
+            "type": "line",
+            "x": "month",
+            "y": "real_hourly_usd_oct2026",
+            "stroke": "#111827",
+            "tip": true,
+            "filter": [
+              {
+                "field": "month",
+                "gte": "2025-11-01"
+              },
+              {
+                "field": "real_hourly_usd_oct2026",
+                "notNull": true
+              }
+            ]
+          }
         ]
       }
     }

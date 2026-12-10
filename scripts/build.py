@@ -30,7 +30,11 @@ source = (ROOT/'archive/cpi-fred.html').read_text()
 obs = re.findall(r'<th scope="row" class="pe-5">(\d{4}-\d{2}-\d{2})</th>\s*<td class="pe-5">\s*([\d.]+)</td>', source)
 obs += re.findall(r'#(\d{4}-\d{2}-\d{2})\|\s*([\d.]+)', source)
 cpi = {d:(float(v) if v != '.' else None) for d,v in obs if d <= LAST_MONTH}
-assert len(cpi)==1366 and cpi['2009-07-01']==215.351 and cpi[LAST_MONTH]==337.511
+expected_months = [f'{year:04d}-{month:02d}-01' for year in range(1913,2027) for month in range(1,13) if f'{year:04d}-{month:02d}-01' <= LAST_MONTH]
+assert sorted(cpi) == expected_months
+assert [d for d,v in cpi.items() if v is None] == ['2025-10-01']
+assert all(v > 0 for v in cpi.values() if v is not None)
+assert cpi['2009-07-01']==215.351 and cpi[LAST_MONTH]==337.511
 write('cpi-monthly.csv', ['month','cpi_u_all_items_nsa'], [{'month':d,'cpi_u_all_items_nsa':v} for d,v in sorted(cpi.items())])
 
 base = cpi[LAST_MONTH]

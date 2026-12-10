@@ -10,10 +10,10 @@ The history follows the rate for jobs first covered by the 1938 Act before 1978,
 
 | File | Contents |
 |---|---|
-| [Monthly real wage](data/monthly-real-wage.csv) | Month-end legal floor and monthly purchasing power, October 1938–October 2026; also the inflation-indexed continuation of the July 2009 floor. |
-| [Statutory rates](data/statutory-rates.csv) | The 23 effective dates and rates in DOL's original-1938-coverage column. |
-| [Monthly CPI](data/cpi-monthly.csv) | BLS CPI-U all items, US city average, not seasonally adjusted, January 1913–October 2026, via FRED. |
-| [Rate spells](data/rate-spells.csv) | The duration of each unchanged general rate; the current spell is measured through December 10, 2026. |
+| [Monthly real wage](https://datahub.io/core/us-federal-minimum-wage-history-real/_r/-/data/monthly-real-wage.csv) | Month-end legal floor and monthly purchasing power, October 1938–October 2026; also the inflation-indexed continuation of the July 2009 floor. |
+| [Statutory rates](https://datahub.io/core/us-federal-minimum-wage-history-real/_r/-/data/statutory-rates.csv) | The 23 effective dates and rates in DOL's original-1938-coverage column. |
+| [Monthly CPI](https://datahub.io/core/us-federal-minimum-wage-history-real/_r/-/data/cpi-monthly.csv) | BLS CPI-U all items, US city average, not seasonally adjusted, January 1913–October 2026, via FRED. |
+| [Rate spells](https://datahub.io/core/us-federal-minimum-wage-history-real/_r/-/data/rate-spells.csv) | The duration of each unchanged general rate; the current spell is measured through December 10, 2026. |
 
 ## Method
 
