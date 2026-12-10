@@ -1,0 +1,55 @@
+{
+  "snapshot": "2026-12-10",
+  "latest": {
+    "month": "2026-10-01",
+    "nominal_hourly_usd_month_end": 7.25,
+    "cpi_u_all_items_nsa": 337.511,
+    "real_hourly_usd_oct2026": 7.250000000000001,
+    "real_hourly_usd_jul2009": 4.625907748191911,
+    "july2009_floor_indexed_usd": 11.3626347219191,
+    "coverage": "covered_nonexempt_general_rate"
+  },
+  "peak": {
+    "month": "1968-02-01",
+    "nominal_hourly_usd_month_end": 1.6,
+    "cpi_u_all_items_nsa": 34.2,
+    "real_hourly_usd_oct2026": 15.789988304093566,
+    "real_hourly_usd_jul2009": 10.074900584795321,
+    "july2009_floor_indexed_usd": null,
+    "coverage": "jobs_first_covered_1938_act"
+  },
+  "last_month_at_or_below_latest_before_current_spell": {
+    "month": "1949-12-01",
+    "nominal_hourly_usd_month_end": 0.4,
+    "cpi_u_all_items_nsa": 23.6,
+    "real_hourly_usd_oct2026": 5.720525423728813,
+    "real_hourly_usd_jul2009": 3.6500169491525423,
+    "july2009_floor_indexed_usd": null,
+    "coverage": "jobs_first_covered_1938_act"
+  },
+  "buying_power_loss_since_july2009_pct": 36.194375887008135,
+  "fall_from_peak_pct": 54.084829827768566,
+  "longest_spells": [
+    {
+      "start_date": "2009-07-24",
+      "end_exclusive_or_asof": "2026-12-10",
+      "nominal_hourly_usd": 7.25,
+      "duration_days": 6348,
+      "ongoing": true
+    },
+    {
+      "start_date": "1997-09-01",
+      "end_exclusive_or_asof": "2007-07-24",
+      "nominal_hourly_usd": 5.15,
+      "duration_days": 3613,
+      "ongoing": false
+    },
+    {
+      "start_date": "1981-01-01",
+      "end_exclusive_or_asof": "1990-04-01",
+      "nominal_hourly_usd": 3.35,
+      "duration_days": 3377,
+      "ongoing": false
+    }
+  ]
+}

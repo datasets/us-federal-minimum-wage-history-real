@@ -1,0 +1,222 @@
+{
+  "name": "us-federal-minimum-wage-history-real",
+  "title": "US Federal Minimum Wage: Nominal and Real History",
+  "description": "Federal minimum-wage rates since 1938 and their monthly purchasing power through October 2026. The $7.25 floor has lost about 36% of its buying power since July 2009.",
+  "status": "structured",
+  "version": "2026.12.10",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US federal government work in the public domain; DOL wage schedules and BLS statistics.",
+      "path": "https://www.bls.gov/bls/linksite.htm"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Department of Labor: History of Federal Minimum Wage Rates Under the Fair Labor Standards Act, 1938\u20132009",
+      "path": "https://www.dol.gov/agencies/whd/minimum-wage/history/chart"
+    },
+    {
+      "title": "US Department of Labor: current minimum-wage FAQ",
+      "path": "https://www.dol.gov/agencies/whd/minimum-wage/faq"
+    },
+    {
+      "title": "BLS CPI-U: Consumer Price Index for All Urban Consumers: All Items in U.S. City Average, via Federal Reserve Bank of St. Louis FRED (CPIAUCNS)",
+      "path": "https://fred.stlouisfed.org/series/CPIAUCNS"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-10",
+    "gate": {
+      "resources": {
+        "monthly-real-wage": {
+          "minRows": 1057,
+          "key": "month",
+          "dateField": "month"
+        },
+        "cpi-monthly": {
+          "minRows": 1366,
+          "key": "month",
+          "dateField": "month"
+        },
+        "statutory-rates": {
+          "minRows": 23,
+          "key": "effective_date"
+        },
+        "rate-spells": {
+          "minRows": 23,
+          "key": "start_date"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "statutory-rates",
+      "path": "data/statutory-rates.csv",
+      "title": "Statutory Rates",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "effective_date",
+            "type": "date",
+            "description": "Exact statutory effective date, from DOL."
+          },
+          {
+            "name": "nominal_hourly_usd",
+            "type": "number",
+            "description": "US dollars per hour at the general rate in current dollars."
+          },
+          {
+            "name": "coverage",
+            "type": "string",
+            "description": "Before 1978: jobs first covered by the 1938 Act. From 1978: general covered nonexempt rate. Exceptions remain."
+          }
+        ],
+        "primaryKey": "effective_date",
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "cpi-monthly",
+      "path": "data/cpi-monthly.csv",
+      "title": "Cpi Monthly",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day identifies the reference month, not a daily reading."
+          },
+          {
+            "name": "cpi_u_all_items_nsa",
+            "type": "number",
+            "description": "BLS CPI-U all items US city average, not seasonally adjusted, 1982-84=100. October 2025 unavailable, blank."
+          }
+        ],
+        "primaryKey": "month",
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "monthly-real-wage",
+      "path": "data/monthly-real-wage.csv",
+      "title": "Monthly Real Wage",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "Reference month; first day is a month identifier."
+          },
+          {
+            "name": "nominal_hourly_usd_month_end",
+            "type": "number",
+            "description": "Statutory rate in force on the last day of the month. Not the monthly average wage."
+          },
+          {
+            "name": "cpi_u_all_items_nsa",
+            "type": "number",
+            "description": "BLS CPI-U all items US city average, NSA, 1982-84=100."
+          },
+          {
+            "name": "real_hourly_usd_oct2026",
+            "type": "number",
+            "description": "Month-end nominal rate \u00d7 CPI(October 2026) / CPI(month); October 2026 dollars per hour."
+          },
+          {
+            "name": "real_hourly_usd_jul2009",
+            "type": "number",
+            "description": "Month-end nominal rate \u00d7 CPI(July 2009) / CPI(month); July 2009 dollars per hour."
+          },
+          {
+            "name": "july2009_floor_indexed_usd",
+            "type": "number",
+            "description": "Counterfactual $7.25 \u00d7 CPI(month)/CPI(July 2009), current dollars per hour. Starts July 2009. Not a legislated or proposed rate."
+          },
+          {
+            "name": "coverage",
+            "type": "string",
+            "description": "DOL original-1938-coverage rate before 1978; general covered nonexempt rate thereafter."
+          }
+        ],
+        "primaryKey": "month",
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "rate-spells",
+      "path": "data/rate-spells.csv",
+      "title": "Rate Spells",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "Effective date starting the unchanged-rate spell."
+          },
+          {
+            "name": "end_exclusive_or_asof",
+            "type": "date",
+            "description": "Next increase date, exclusive; current spell ends at snapshot date as-of."
+          },
+          {
+            "name": "nominal_hourly_usd",
+            "type": "number",
+            "description": "General nominal dollars per hour during the spell."
+          },
+          {
+            "name": "duration_days",
+            "type": "integer",
+            "description": "Calendar days from start to endpoint, no annual convention."
+          },
+          {
+            "name": "ongoing",
+            "type": "boolean",
+            "description": "True only for the current spell as at snapshot."
+          }
+        ],
+        "primaryKey": "start_date",
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "real-history",
+      "title": "Federal minimum-wage purchasing power, October 2026 dollars per hour",
+      "resources": [
+        "monthly-real-wage"
+      ],
+      "specType": "simple",
+      "spec": {
+        "type": "line",
+        "group": "month",
+        "series": [
+          "real_hourly_usd_oct2026"
+        ]
+      }
+    }
+  ]
+}

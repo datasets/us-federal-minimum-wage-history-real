@@ -1,0 +1,7 @@
+archive/
+scripts/
+.github/
+FACT.md
+AGENTS.md
+package*.json
+node_modules/
