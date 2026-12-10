@@ -86,7 +86,7 @@
     {
       "name": "cpi-monthly",
       "path": "data/cpi-monthly.csv",
-      "title": "Cpi Monthly",
+      "title": "Monthly CPI-U",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
