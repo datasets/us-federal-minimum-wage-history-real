@@ -205,7 +205,7 @@
   "views": [
     {
       "name": "real-history",
-      "title": "Federal minimum-wage purchasing power, 1938\u20132026",
+      "title": "The federal minimum wage buys 54% less than at its 1968 peak",
       "description": "Monthly month-end floor in October 2026 dollars per hour. Before 1978: jobs first covered by the 1938 Act. October 2025 CPI is missing: the chart leaves a gap.",
       "resourceName": "monthly-real-wage",
       "specType": "plot",
