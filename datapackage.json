@@ -1,7 +1,7 @@
 {
   "name": "us-federal-minimum-wage-history-real",
   "title": "US Federal Minimum Wage: Nominal and Real History",
-  "description": "Federal minimum-wage rates since 1938 and their monthly purchasing power through October 2026. The $7.25 floor has lost about 36% of its buying power since July 2009.",
+  "description": "The US federal minimum wage of $7.25 has lost about 36% of its buying power since it was set in July 2009, and buys 54% less than at its 1968 peak. Federal minimum-wage rates since 1938 and their monthly purchasing power through October 2026.",
   "status": "structured",
   "version": "2026.12.10",
   "licenses": [
@@ -13,7 +13,7 @@
   ],
   "sources": [
     {
-      "title": "US Department of Labor: History of Federal Minimum Wage Rates Under the Fair Labor Standards Act, 1938\u20132009",
+      "title": "US Department of Labor: History of Federal Minimum Wage Rates Under the Fair Labor Standards Act, 1938–2009",
       "path": "https://www.dol.gov/agencies/whd/minimum-wage/history/chart"
     },
     {
@@ -136,17 +136,17 @@
           {
             "name": "real_hourly_usd_oct2026",
             "type": "number",
-            "description": "Month-end nominal rate \u00d7 CPI(October 2026) / CPI(month); October 2026 dollars per hour."
+            "description": "Month-end nominal rate × CPI(October 2026) / CPI(month); October 2026 dollars per hour."
           },
           {
             "name": "real_hourly_usd_jul2009",
             "type": "number",
-            "description": "Month-end nominal rate \u00d7 CPI(July 2009) / CPI(month); July 2009 dollars per hour."
+            "description": "Month-end nominal rate × CPI(July 2009) / CPI(month); July 2009 dollars per hour."
           },
           {
             "name": "july2009_floor_indexed_usd",
             "type": "number",
-            "description": "Counterfactual $7.25 \u00d7 CPI(month)/CPI(July 2009), current dollars per hour. Starts July 2009. Not a legislated or proposed rate."
+            "description": "Counterfactual $7.25 × CPI(month)/CPI(July 2009), current dollars per hour. Starts July 2009. Not a legislated or proposed rate."
           },
           {
             "name": "coverage",

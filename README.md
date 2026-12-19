@@ -1,4 +1,4 @@
-The US federal minimum wage has been $7.25 an hour since July 2009. This dataset follows its legal rates and purchasing power from 1938 to October 2026.
+The US federal minimum wage of $7.25 has lost about 36% of its buying power since it was set in July 2009, and buys 54% less than at its 1968 peak. The US federal minimum wage has been $7.25 an hour since July 2009. This dataset follows its legal rates and purchasing power from 1938 to October 2026.
 
 ## What stands out
 
