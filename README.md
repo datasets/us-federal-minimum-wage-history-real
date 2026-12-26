@@ -6,6 +6,10 @@ The federal floor lost about **36% of its purchasing power** between July 2009 a
 
 The history follows the rate for jobs first covered by the 1938 Act before 1978, and the general covered, nonexempt rate thereafter. Earlier extensions of coverage sometimes had lower transitional rates. The series is not actual earnings, and it does not incorporate higher state or local floors or special federal rates and exemptions.
 
+## Stories from this data
+
+- [What happens when the minimum wage stops rising?](https://datahub.io/blog/frozen-minimum-wage): The federal minimum wage has been $7.25 since July 2009.
+
 ## Data
 
 | File | Contents |
